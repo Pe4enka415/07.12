@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настя, с 2-й годовщиной! 💜</title>
+  <!-- Подключаем внешний файл стилей -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Фон из сердечек -->
+  <div id="particles-container"></div>
+
+  <!-- Основная карточка -->
+  <div class="glass-card" id="main-card">
+    
+    <!-- ЭКРАН 1: Поздравление -->
+    <div id="intro-screen">
+      <div class="badge">✨ 2 Года Вместе ✨</div>
+      <h1>Настенька, с праздником! 💜</h1>
+      
+      <p style="font-size: 1.15rem; text-align: justify;">
+        Любимая моя, поздравляю нас с 2-й годовщиной! 🎉 Эти два года стали самыми яркими и счастливыми в моей жизни, и всё это благодаря тебе. Спасибо, что ты рядом, за твою улыбку, тепло и поддержку. Я хочу, чтобы впереди у нас было ещё много-много таких же прекрасных дней. Ты — моё всё! 💖
+      </p>
+
+      <button class="btn" onclick="goToPoem()">Далее 💌</button>
+    </div>
+
+    <!-- ЭКРАН 2: Стихотворение -->
+    <div id="poem-screen" class="hidden">
+      <div class="badge">Мои слова для тебя</div>
+      
+      <div class="poem-container">
+        <div class="poem-text">
+          Люблю тебя я, очень сильно –<br>
+          Так сильно что болит душа.<br>
+          И хочется, чтоб ты была счастлива<br>
+          Счастлива, как некогда была.<br>
+          Была такой, малышкою ты дивной<br>
+          И чтоб была такою – навсегда.
+        </div>
+        <div class="poem-author">
+          — Говорил тебе я, твой котёнок 🐈‍⬛
+        </div>
+      </div>
+
+      <button class="btn" onclick="startQuiz()">Перейти к квизу 🚀</button>
+
+      <!-- Маленькая секретная кнопка в углу экрана 2 -->
+      <button class="secret-btn" id="secretBtn" title="Секрет">💜</button>
+    </div>
+
+    <!-- ЭКРАН 3: Викторина -->
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+      <div class="badge" id="question-number">Вопрос 1 из 10</div>
+      <h2 id="question-text" style="font-size: 1.3rem; margin-bottom: 15px;">Загрузка вопроса...</h2>
+      <div class="quiz-options" id="options-container">
+        <!-- Варианты ответов вставляются через JS -->
+      </div>
+    </div>
+
+    <!-- ЭКРАН 4: Результаты и подарок -->
+    <div id="result-screen" class="hidden">
+      <div class="badge">Итоги викторины</div>
+      <h1 id="result-title">Поздравляю!</h1>
+      <p id="result-score">Ты ответила правильно на 0 из 10 вопросов!</p>
+      
+      <div class="gift-box">
+        <img id="gift-image" class="gift-image" src="" alt="Подарок">
+        <div class="gift-title" id="gift-name">Твой Подарок</div>
+        <p id="gift-description" style="margin-bottom: 0;">Описание подарка появится здесь.</p>
+      </div>
+
+      <div class="final-quote">
+        «Ты — моё самое любимое чудо на свете»
+        <span>От твоего котёнка 🐈‍⬛💜</span>
+      </div>
+
+      <button class="btn" onclick="restartAll()">Начать сначала 🔄</button>
+    </div>
+
+  </div>
+
+  <!-- СЕКРЕТНЫЙ ЭКРАН 1: Вопрос -->
+  <div class="secret-card hidden" id="secret-screen">
+    <div class="badge">Только для тебя</div>
+    <h2>Как ты думаешь, на сколько сильно я тебя люблю?</h2>
+    
+    <div id="secret-question-block">
+      <input type="number" id="loveNumber" class="input-number" placeholder="Введи число от 1 до 1000..." min="1">
+      <button class="btn" onclick="checkLove()">Проверить ❤️</button>
+    </div>
+
+    <!-- Блок с ответом на вопрос -->
+    <div id="secret-answer-block" class="hidden">
+      <p id="secret-answer-text" style="font-size: 1.3rem; font-weight: bold; margin-bottom: 25px;"></p>
+      
+      <!-- Блок выбора дополнительного подарка (появится только если >100) -->
+      <div id="bonus-gift-block" class="hidden" style="text-align: left;">
+        <p style="text-align: center; color: #fbcfe8; margin-bottom: 15px;">Выбери любой дополнительный подарок, который ты хочешь:</p>
+        <div class="bonus-gifts-grid" id="bonus-gifts-grid">
+          <!-- Заполняется через JS -->
+        </div>
+      </div>
+
+      <button class="btn" onclick="backToPoemFromSecret()" id="back-btn-secret" style="margin-top: 25px; background: rgba(255, 255, 255, 0.1); box-shadow: none;">Вернуться 💌</button>
+    </div>
+  </div>
+
+  <!-- СЕКРЕТНЫЙ ЭКРАН 2: Выбранный подарок -->
+  <div class="secret-card hidden" id="bonus-result-screen">
+    <div class="badge">Твой бонусный подарок</div>
+    <img id="bonus-image" class="gift-photo" src="" alt="Бонусный подарок">
+    <div class="gift-title" id="bonus-name" style="text-align: center; font-size: 1.4rem; margin-bottom: 10px;">Название</div>
+    <p id="bonus-description" style="text-align: center; color: #d1d5db; margin-bottom: 20px;">Описание</p>
+    
+    <button class="btn" onclick="backToPoemFromBonus()">Вернуться 💌</button>
+  </div>
+
+  <!-- Подключаем внешний файл скриптов -->
+  <script src="script.js"></script>
+</body>
+</html>
